@@ -1,0 +1,6 @@
+{
+  "name": "Obralux ERP",
+  "description": "Software SaaS Premium para Gestão de Obras de Alto Padrão com 10 Módulos de Engenharia, ERP Financeiro e IA Tijolinho.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

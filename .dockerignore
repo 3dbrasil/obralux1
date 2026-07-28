@@ -1,0 +1,17 @@
+node_modules
+.git
+.github
+.vscode
+.idea
+dist
+build
+coverage
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.DS_Store
+README.md
+DEVOPS.md
