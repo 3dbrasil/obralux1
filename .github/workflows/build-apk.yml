@@ -41,21 +41,7 @@ jobs:
           MAIN_JS=$(ls .output/public/assets/index-*.js 2>/dev/null | head -n 1 | xargs -n 1 basename)
           MAIN_CSS=$(ls .output/public/assets/styles-*.css 2>/dev/null | head -n 1 | xargs -n 1 basename)
 
-          cat << EOF > .output/public/index.html
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <title>Obralux Mobile App</title>
-    <link rel="stylesheet" href="./assets/${MAIN_CSS}" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./assets/${MAIN_JS}"></script>
-  </body>
-</html>
-EOF
+          printf '<!DOCTYPE html>\n<html lang="pt-BR" class="dark">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />\n    <title>Obralux Mobile App</title>\n    <link rel="stylesheet" href="./assets/%s" />\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="./assets/%s"></script>\n  </body>\n</html>\n' "$MAIN_CSS" "$MAIN_JS" > .output/public/index.html
 
           mkdir -p dist
           cp -r .output/public/* dist/ 2>/dev/null || true
