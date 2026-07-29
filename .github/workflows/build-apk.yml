@@ -37,17 +37,25 @@ jobs:
       - name: 🏗️ Build Web Application & Generate index.html
         run: |
           npm run build
-          # Start built Nitro server in background to capture rendered index.html
-          PORT=3000 HOST=127.0.0.1 node .output/server/index.mjs &
-          SERVER_PID=$!
-          sleep 3
-          curl -s http://127.0.0.1:3000/ > .output/public/index.html || true
-          kill $SERVER_PID 2>/dev/null || true
 
-          # Fallback if index.html was not generated
-          if [ ! -s ".output/public/index.html" ]; then
-            echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Obralux</title></head><body><div id="root"></div></body></html>' > .output/public/index.html
-          fi
+          MAIN_JS=$(ls .output/public/assets/index-*.js 2>/dev/null | head -n 1 | xargs -n 1 basename)
+          MAIN_CSS=$(ls .output/public/assets/styles-*.css 2>/dev/null | head -n 1 | xargs -n 1 basename)
+
+          cat << EOF > .output/public/index.html
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Obralux Mobile App</title>
+    <link rel="stylesheet" href="./assets/${MAIN_CSS}" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./assets/${MAIN_JS}"></script>
+  </body>
+</html>
+EOF
 
           mkdir -p dist
           cp -r .output/public/* dist/ 2>/dev/null || true
