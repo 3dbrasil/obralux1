@@ -48,11 +48,12 @@ jobs:
         env:
           NODE_ENV: production
 
-      - name: ⚡ Initialize Capacitor & Add Android Platform
+      - name: ⚡ Setup Capacitor & Add Android Platform
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --save-dev
-          npx cap init "Obralux" "com.obralux.app" --web-dir .output/public
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
       - name: 🔨 Grant Execute Permission for Gradle Wrapper

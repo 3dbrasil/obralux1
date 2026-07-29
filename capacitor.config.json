@@ -1,0 +1,9 @@
+{
+  "appId": "com.obralux.app",
+  "appName": "Obralux",
+  "webDir": ".output/public",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}
