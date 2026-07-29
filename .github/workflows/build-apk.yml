@@ -42,7 +42,9 @@ jobs:
       - name: ⚡ Initialize Capacitor & Add Android Platform
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --save-dev
-          npx cap init "Obralux" "com.obralux.app" --web-dir dist
+          mkdir -p dist
+          cp -r .output/public/* dist/ 2>/dev/null || true
+          npx cap init "Obralux" "com.obralux.app" --web-dir .output/public
           npx cap add android
           npx cap sync android
 
